@@ -1,1 +1,1 @@
-# hazara-aI
+# hazara-ai
