@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazara-AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f3f6fc;
+color:#172033;
+}
+header{
+background:#123b78;
+color:white;
+text-align:center;
+padding:25px;
+font-size:28px;
+font-weight:bold;
+}
+header small{
+display:block;
+font-size:13px;
+margin-top:8px;
+}
+main{
+max-width:750px;
+margin:auto;
+padding:15px;
+}
+select{
+width:100%;
+padding:14px;
+border:1px solid #ddd;
+border-radius:12px;
+background:white;
+}
+#chat{
+background:white;
+padding:15px;
+margin-top:15px;
+border-radius:15px;
+min-height:55vh;
+}
+.msg{
+padding:13px;
+margin:12px 0;
+border-radius:12px;
+line-height:1.9;
+}
+.bot{background:#edf1f7}
+.user{background:#dceaff}
+.controls{
+display:flex;
+gap:8px;
+margin-top:12px;
+}
+textarea{
+flex:1;
+padding:13px;
+border:1px solid #ccc;
+border-radius:12px;
+font-size:16px;
+}
+button{
+background:#1768cf;
+color:white;
+border:0;
+padding:12px 18px;
+border-radius:12px;
+font-size:16px;
+}
+footer{
+text-align:center;
+color:#777;
+padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+🌍 Hazara-AI
+<small>Your AI. Your World.</small>
+</header>
+
+<main>
+<select id="language">
+<option>فارسی / دری</option>
+<option>English</option>
+<option>پشتو</option>
+<option>العربية</option>
+</select>
+
+<div id="chat">
+<div class="msg bot">
+سلام! به Hazara-AI خوش آمدید.
+من دستیار هوشمند شما هستم.
+چه کمکی می‌توانم بکنم؟
+</div>
+</div>
+
+<div class="controls">
+<textarea id="question" rows="2"
+placeholder="سؤال خود را بنویسید..."></textarea>
+<button onclick="sendMessage()">ارسال</button>
+</div>
+</main>
+
+<footer>
+Hazara-AI © 2026
+<br>
+Intelligence for Everyone
+</footer>
+
+<script>
+function sendMessage(){
+let q=document.getElementById("question");
+let chat=document.getElementById("chat");
+let value=q.value.trim();
+
+if(!value)return;
+
+let user=document.createElement("div");
+user.className="msg user";
+user.textContent=value;
+chat.appendChild(user);
+
+let bot=document.createElement("div");
+bot.className="msg bot";
+bot.textContent="پیام شما دریافت شد. برای پاسخ هوشمند واقعی، باید موتور هوش مصنوعی وصل شود.";
+chat.appendChild(bot);
+
+q.value="";
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
